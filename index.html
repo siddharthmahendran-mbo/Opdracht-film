@@ -1,0 +1,126 @@
+=<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drie Films — Titanic / Johnny English Reborn / The Conjuring 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Drie Films — Korte Informatie</h1>
+        <p>Klik op "Meer info" voor auteur, korte review en volledige beschrijving (in het Nederlands).</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Johnny English Reborn -->
+      <article class="card">
+        <img class="poster" src="https://th.bing.com/th/id/R.f64a2006328cd7736eddd8767a94c11b?rik=asqQfdfTl9o6oA&riu=http%3a%2f%2fwww.impawards.com%2f2011%2fposters%2fjohnny_english_reborn.jpg&ehk=7gFe%2b%2f4%2fwt0WqLiAKhkf8hRzJfD9FzWZZfddLeBtx0k%3d&risl=&pid=ImgRaw&r=0" alt="Johnny English Reborn poster">
+        <h2>Johnny English Reborn (2011)</h2>
+        <div class="meta">Genre: Actie • Komedie — Duur: ~103 min</div>
+        <p class="desc">Rowan Atkinson keert terug als de onhandige geheim agent Johnny English. Hij moet een complot tegen wereldleiders stoppen.</p>
+        <div class="actions">
+          <button class="btn ghost" onclick="showDetails('Johnny English Reborn', 'Oliver Parker', 'Een grappige en lichte actiefilm.', 'Johnny English Reborn volgt de stuntelige MI7-agent die terugkeert om een moordaanslag te voorkomen. De film zit vol humor, actie en parodie op klassieke spionagefilms.')">Meer info</button>
+          <a class="btn" href="#" onclick="openImdb('https://www.imdb.com/title/tt1634122/')">IMDB</a>
+        </div>
+      </article>
+
+      <!-- The Conjuring 2 -->
+      <article class="card">
+        <img class="poster" src="https://image.tmdb.org/t/p/original/xjkrVtc9jwaCuZmTGpysbHWNNWv.jpg" alt="The Conjuring 2 poster">
+        <h2>The Conjuring 2 (2016)</h2>
+        <div class="meta">Genre: Horror • Thriller — Duur: ~134 min</div>
+        <p class="desc">Ed en Lorraine Warren onderzoeken een gezin dat last heeft van paranormale gebeurtenissen.</p>
+        <div class="actions">
+          <button class="btn ghost" onclick="showDetails('The Conjuring 2', 'James Wan', 'Een enge en spannende horrorfilm.', 'The Conjuring 2 vertelt het verhaal van een Londens gezin dat wordt geteisterd door een demonische aanwezigheid. De Warrens proberen uit te vinden wat er achter de angstaanjagende gebeurtenissen zit.')">Meer info</button>
+          <a class="btn" href="#" onclick="openImdb('https://www.imdb.com/title/tt3065204/')">IMDB</a>
+        </div>
+      </article>
+
+      <!-- Titanic -->
+      <article class="card">
+        <img class="poster" src="https://originalvintagemovieposters.com/wp-content/uploads/2020/02/TITANIC-8567-scaled-1392x2048.jpg" alt="Titanic poster">
+        <h2>Titanic (1997)</h2>
+        <div class="meta">Genre: Drama • Romantiek — Duur: ~194 min</div>
+        <p class="desc">Een episch liefdesverhaal tussen Jack en Rose aan boord van de RMS Titanic.</p>
+        <div class="actions">
+          <button class="btn ghost" onclick="showDetails('Titanic', 'James Cameron', 'Een mooie en emotionele film met sterke acteerprestaties.', 'Titanic volgt het liefdesverhaal tussen Jack Dawson, een arme kunstenaar, en Rose DeWitt Bukater, een jonge vrouw uit de hogere klasse. Hun romance wordt abrupt verstoord wanneer het schip een ijsberg raakt en begint te zinken. De film mengt romantiek, historisch drama en tragedie tot een onvergetelijk verhaal.')">Meer info</button>
+          <a class="btn" href="#" onclick="openImdb('https://www.imdb.com/title/tt0120338/')">IMDB</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- Details Section -->
+    <div id="details-wrap">
+      <section id="details" class="fade-in" aria-live="polite">
+        <h2 id="details-title">Film titel</h2>
+        <p id="details-author" class="detail-meta">Auteur: -</p>
+        <p id="details-review" class="detail-meta">Korte review: -</p>
+        <p id="details-description" class="detail-text">Volledige beschrijving komt hier te staan wanneer je op "Meer info" klikt.</p>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button class="btn primary" onclick="closeDetails()">Terug</button>
+          <button class="btn" id="open-imdb-btn" style="display:none" onclick="openImdbFromDetails()">Open IMDB</button>
+        </div>
+      </section>
+    </div>
+
+    <footer style="margin-top:22px;color:var(--muted);font-size:13px">
+      Tip: sla het bestand op als <code>index.html</code> en open het in je browser of in VS Code (Live Server).
+    </footer>
+  </div>
+
+  <script>
+    function showDetails(title, author, review, description) {
+      document.getElementById('details-title').textContent = title;
+      document.getElementById('details-author').textContent = 'Auteur: ' + author;
+      document.getElementById('details-review').textContent = 'Korte review: ' + review;
+      document.getElementById('details-description').textContent = description;
+
+      var imdbUrl = '';
+      if(title === 'Titanic') imdbUrl = 'https://www.imdb.com/title/tt0120338/';
+      if(title === 'Johnny English Reborn') imdbUrl = 'https://www.imdb.com/title/tt1634122/';
+      if(title === 'The Conjuring 2') imdbUrl = 'https://www.imdb.com/title/tt3065204/';
+
+      var imdbBtn = document.getElementById('open-imdb-btn');
+      if(imdbUrl){
+        imdbBtn.style.display = 'inline-block';
+        imdbBtn.dataset.url = imdbUrl;
+      } else {
+        imdbBtn.style.display = 'none';
+        imdbBtn.dataset.url = '';
+      }
+
+      document.getElementById('details').style.display = 'block';
+      document.getElementById('details').classList.remove('fade-in');
+      void document.getElementById('details').offsetWidth;
+      document.getElementById('details').classList.add('fade-in');
+      document.getElementById('details').scrollIntoView({behavior: 'smooth'});
+    }
+
+    function closeDetails(){
+      document.getElementById('details').style.display = 'none';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function openImdb(url){
+      window.open(url, '_blank');
+    }
+
+    function openImdbFromDetails(){
+      var url = document.getElementById('open-imdb-btn').dataset.url;
+      if(url) window.open(url, '_blank');
+    }
+
+    document.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && e.target.getAttribute('href') === '#'){
+        e.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
